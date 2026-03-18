@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\QuranController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MemberController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Public Quran browsing pages.
+// Public pages anyone can access.
 Route::get('/', [QuranController::class, 'home'])->name('home');
 Route::get('/search', [QuranController::class, 'searchPage'])->name('search.page');
 Route::get('/live', [QuranController::class, 'livePage'])->name('live.page');
