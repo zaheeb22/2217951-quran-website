@@ -128,6 +128,9 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('live.page') }}">Live Quran</a></li>
                     @auth
                         <li class="nav-item"><a class="nav-link" href="{{ route('me.dashboard') }}">My Account</a></li>
+                        @if (auth()->user()->isAdmin())
+                            <li class="nav-item"><a class="nav-link" href="{{ route('users.index') }}">Users</a></li>
+                        @endif
                         <li class="nav-item">
                             <form method="POST" action="{{ route('logout') }}" class="d-inline">
                                 @csrf

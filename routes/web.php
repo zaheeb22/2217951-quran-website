@@ -3,6 +3,7 @@
 use App\Http\Controllers\QuranController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Public Quran browsing pages.
@@ -31,3 +32,6 @@ Route::middleware('auth')->prefix('me')->name('me.')->group(function (): void {
     Route::delete('/bookmarks/{bookmark}', [MemberController::class, 'removeBookmark'])->name('bookmarks.delete');
     Route::post('/history', [MemberController::class, 'storeHistory'])->name('history.store');
 });
+
+// Full user management is restricted to admins.
+Route::resource('users', UserController::class)->except('show')->middleware(['auth', 'admin']);
