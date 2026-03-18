@@ -126,7 +126,17 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('search.page') }}">Search</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('live.page') }}">Live Quran</a></li>
-                    <li class="nav-item"><a class="btn btn-sm q-btn-primary ms-lg-2" href="{{ route('login') }}">Login</a></li>
+                    @auth
+                        <li class="nav-item"><a class="nav-link" href="{{ route('me.dashboard') }}">My Account</a></li>
+                        <li class="nav-item">
+                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-sm q-btn-primary ms-lg-2">Logout</button>
+                            </form>
+                        </li>
+                    @else
+                        <li class="nav-item"><a class="btn btn-sm q-btn-primary ms-lg-2" href="{{ route('login') }}">Login</a></li>
+                    @endauth
                 </ul>
             </div>
         </div>
