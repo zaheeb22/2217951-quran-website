@@ -126,6 +126,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('search.page') }}">Search</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('live.page') }}">Live Quran</a></li>
+                    <li class="nav-item"><a class="btn btn-sm q-btn-primary ms-lg-2" href="{{ route('login') }}">Login</a></li>
                 </ul>
             </div>
         </div>
